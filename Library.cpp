@@ -37,6 +37,14 @@ int Library::getBookCount() const {
     return bookCount;
 }
 
+string Library::getBookInfo(int index) const {
+    if (index < 0 || index >= bookCount) {
+        throw "Помилка: індекс книги виходить за межі наявних";
+    }
+    return books[index].title + " " + books[index].author + " " + books[index].publisher;
+}
+
+
 Library& Library::operator+(int addAmount) {
     if (bookCount + addAmount > 100) {
         throw "Помилка (+): Перевищення ліміту полиць бібліотеки!";

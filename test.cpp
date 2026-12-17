@@ -31,6 +31,23 @@ TEST(LibraryTest, OperatorsPlusMinus) {
     EXPECT_THROW(lib = lib - 1, const char*);
 }
 
+TEST(LibraryTest, GetBookInfo) {
+    Library lib;
+
+    EXPECT_THROW(lib.getBookInfo(0), const char*);
+
+    lib.addBook("Кобзар", "Тарас Шевченко", "Основа", 1840, 114);
+    lib.addBook("Тигролови", "Іван Багряний", "Прометей", 1944, 280);
+
+    EXPECT_EQ(lib.getBookInfo(0), "Кобзар Тарас Шевченко Основа");
+    EXPECT_EQ(lib.getBookInfo(1), "Тигролови Іван Багряний Прометей");
+
+
+    EXPECT_THROW(lib.getBookInfo(-1), const char*);
+    EXPECT_THROW(lib.getBookInfo(10), const char*);
+}
+
+
 TEST(LibraryTest, SearchOverloads) {
     Library lib;
     lib.addBook("Кобзар", "Тарас Шевченко", "Основа", 1840, 114);

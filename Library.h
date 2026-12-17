@@ -21,6 +21,8 @@ public:
     void addBook(std::string t, std::string a, std::string p, int y, int pg);
     int getYear(int index) const;
     int getBookCount() const;
+    std::string getBookInfo(int index) const;
+
 
     Library& operator+(int addAmount);
     Library& operator-(int removeAmount);
